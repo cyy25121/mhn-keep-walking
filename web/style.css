@@ -1,0 +1,43 @@
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; height: 100vh; display: flex; flex-direction: column; background: #111; color: #eee; }
+#status-bar { display: flex; align-items: center; gap: 8px; padding: 6px 12px; background: #1a1a1e; border-bottom: 1px solid #333; font-size: 13px; }
+.chip { padding: 2px 10px; border-radius: 10px; font-size: 11px; }
+.chip.green { background: rgba(52,199,89,0.2); color: #34c759; }
+.chip.red { background: rgba(255,69,58,0.2); color: #ff453a; }
+.chip.amber { background: rgba(255,159,10,0.2); color: #ff9f0a; }
+#device-info { margin-left: auto; opacity: 0.6; font-size: 11px; }
+#main { display: flex; flex: 1; overflow: hidden; }
+#map { flex: 1; }
+#sidebar { width: 280px; background: #1a1a1e; padding: 12px; overflow-y: auto; display: flex; flex-direction: column; gap: 10px; border-left: 1px solid #333; }
+#connect-section { display: flex; gap: 6px; flex-wrap: wrap; }
+#connect-section input { flex: 1; padding: 6px; background: #222; border: 1px solid #444; color: #eee; border-radius: 4px; font-size: 12px; }
+button { padding: 6px 12px; border: none; border-radius: 4px; cursor: pointer; font-size: 12px; background: #333; color: #eee; }
+button:hover { background: #444; }
+button:disabled { opacity: 0.4; cursor: default; }
+button.primary { background: #007aff; }
+button.primary:hover { background: #0066dd; }
+#mode-tabs { display: flex; gap: 4px; }
+.tab { flex: 1; text-align: center; padding: 8px; background: #222; border-radius: 4px; }
+.tab.active { background: #007aff; color: #fff; }
+.panel { font-size: 13px; }
+.hidden { display: none; }
+.hint { font-size: 11px; opacity: 0.5; margin: 4px 0; }
+.row { display: flex; gap: 6px; margin: 6px 0; }
+#speed-pills, #joystick-speed-pills { display: flex; gap: 4px; margin: 6px 0; }
+.pill { padding: 4px 10px; border-radius: 12px; background: #222; font-size: 11px; }
+.pill.active { background: #007aff; color: #fff; }
+#btn-walk-start, #btn-joy-start { background: #007aff; }
+#waypoint-list { list-style: none; font-size: 12px; max-height: 120px; overflow-y: auto; }
+#waypoint-list li { padding: 3px 0; border-bottom: 1px solid #222; }
+#favorites-section h3 { font-size: 14px; margin-bottom: 6px; }
+#favorites-section h4 { font-size: 12px; opacity: 0.6; margin: 4px 0; }
+#favorites-section ul { list-style: none; font-size: 12px; }
+#favorites-section li { display: flex; justify-content: space-between; padding: 3px 0; border-bottom: 1px solid #222; cursor: pointer; }
+#favorites-section li:hover { background: #222; }
+.fav-del { color: #ff453a; cursor: pointer; font-size: 11px; }
+hr { border: none; border-top: 1px solid #333; margin: 4px 0; }
+
+/* Joystick */
+#joystick-container { display: flex; justify-content: center; margin: 12px 0; }
+#joystick { width: 100px; height: 100px; border-radius: 50%; background: radial-gradient(circle, rgba(255,255,255,0.15), rgba(255,255,255,0.05)); border: 1px solid rgba(255,255,255,0.2); position: relative; }
+#joystick-knob { width: 36px; height: 36px; border-radius: 50%; background: #fff; position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); box-shadow: 0 2px 6px rgba(0,0,0,0.4); cursor: grab; }

@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MHN Walker</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+
+<div id="status-bar">
+  <span id="chip-tunnel" class="chip red">Tunnel</span>
+  <span id="chip-device" class="chip red">Device</span>
+  <span id="device-info"></span>
+</div>
+
+<div id="main">
+  <div id="map"></div>
+  <div id="sidebar">
+    <div id="connect-section">
+      <input type="password" id="sudo-pw" placeholder="sudo password" />
+      <button id="btn-connect">Connect</button>
+      <button id="btn-disconnect" disabled>Disconnect</button>
+    </div>
+
+    <div id="mode-tabs">
+      <button class="tab active" data-mode="teleport">Teleport</button>
+      <button class="tab" data-mode="walk">Walk</button>
+      <button class="tab" data-mode="joystick">Joystick</button>
+    </div>
+
+    <div id="panel-teleport" class="panel">
+      <p class="hint">Click the map to teleport.</p>
+      <div id="teleport-coords"></div>
+      <button id="btn-save-location" class="primary" style="margin-top:6px">Save Location</button>
+    </div>
+
+    <div id="panel-walk" class="panel hidden">
+      <div class="row">
+        <label><input type="checkbox" id="walk-snap" /> Snap to road</label>
+      </div>
+      <div id="speed-pills">
+        <button class="pill active" data-speed="walk">Walk</button>
+        <button class="pill" data-speed="run">Run</button>
+        <button class="pill" data-speed="bike">Bike</button>
+      </div>
+      <div id="walk-info"></div>
+      <div class="row">
+        <button id="btn-walk-start">Start</button>
+        <button id="btn-walk-pause" disabled>Pause</button>
+        <button id="btn-walk-stop" disabled>Stop</button>
+      </div>
+      <p class="hint">Click the map to add waypoints.</p>
+      <ul id="waypoint-list"></ul>
+      <button id="btn-clear-waypoints">Clear</button>
+      <button id="btn-save-route" class="primary" style="margin-top:6px">Save Route</button>
+    </div>
+
+    <div id="panel-joystick" class="panel hidden">
+      <div id="joystick-speed-pills">
+        <button class="pill active" data-speed="walk">Walk</button>
+        <button class="pill" data-speed="run">Run</button>
+        <button class="pill" data-speed="bike">Bike</button>
+      </div>
+      <div id="joystick-container">
+        <div id="joystick">
+          <div id="joystick-knob"></div>
+        </div>
+      </div>
+      <p class="hint">Drag the joystick or use arrow keys / WASD. Space = cycle speed.</p>
+      <div class="row">
+        <button id="btn-joy-start">Start</button>
+        <button id="btn-joy-stop" disabled>Stop</button>
+      </div>
+    </div>
+
+    <hr />
+
+    <div id="favorites-section">
+      <h3>Favorites</h3>
+      <div id="fav-locations"><h4>Locations</h4><ul id="fav-loc-list"></ul></div>
+      <div id="fav-routes"><h4>Routes</h4><ul id="fav-route-list"></ul></div>
+    </div>
+  </div>
+</div>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="/app.js"></script>
+</body>
+</html>
