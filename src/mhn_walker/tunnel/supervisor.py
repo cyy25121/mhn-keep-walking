@@ -1,7 +1,7 @@
 import asyncio
-import json
 import logging
 import subprocess
+import sys
 from enum import Enum
 from typing import Callable
 
@@ -110,9 +110,21 @@ class TunnelSupervisor:
                 await result
 
     @staticmethod
+    def _parse_tunnel_line(line: str) -> dict:
+        parts = line.strip().split()
+        if len(parts) != 2:
+            raise RuntimeError(f"Unexpected tunnel output: {line!r}")
+        host, port = parts
+        return {"host": host, "port": int(port)}
+
+    @staticmethod
     async def _default_spawn(password: str) -> tuple[dict, subprocess.Popen]:
         proc = subprocess.Popen(
-            ["sudo", "-S", "pymobiledevice3", "lockdown", "start-tunnel"],
+            [
+                "sudo", "-S",
+                sys.executable, "-m", "pymobiledevice3",
+                "lockdown", "start-tunnel", "--script-mode",
+            ],
             stdin=subprocess.PIPE,
             stdout=subprocess.PIPE,
             stderr=subprocess.PIPE,
@@ -120,5 +132,5 @@ class TunnelSupervisor:
         proc.stdin.write(password.encode() + b"\n")
         proc.stdin.flush()
         line = await asyncio.get_event_loop().run_in_executor(None, proc.stdout.readline)
-        info = json.loads(line.decode())
-        return {"host": info["address"], "port": info["port"]}, proc
+        info = TunnelSupervisor._parse_tunnel_line(line.decode())
+        return info, proc

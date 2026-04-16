@@ -2,6 +2,18 @@ import asyncio
 import pytest
 from mhn_walker.tunnel.supervisor import TunnelSupervisor, TunnelState
 
+
+def test_parse_tunnel_line_valid():
+    assert TunnelSupervisor._parse_tunnel_line("fd00::1 60000\n") == {
+        "host": "fd00::1",
+        "port": 60000,
+    }
+
+
+def test_parse_tunnel_line_empty_raises():
+    with pytest.raises(RuntimeError, match="tunnel"):
+        TunnelSupervisor._parse_tunnel_line("")
+
 class FakeProcess:
     def __init__(self, alive=True):
         self.returncode = None if alive else 1
